@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Vuelve conmigo</title>
+  <style>
+    @import url('https://p.turbosquid.com/ts-thumb/B8/LCHzsT/Ao/frame306/jpg/1722611912/600x600/fit_q87/982d3e1a6106b2668b2f8b5f700e35edb5bf9493/frame306.jpg');
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: linear-gradient(to bottom right, #ffe0ec, #ffeef8);
+      font-family: 'Open Sans', sans-serif;
+      overflow: hidden;
+    }
+
+    .contenedor {
+      width: 90%;
+      max-width: 700px;
+      height: 80%;
+      margin: auto;
+      border: 5px double #d6336c;
+      border-radius: 25px;
+      background-color: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+      padding: 50px 40px;
+      position: relative;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.5em;
+      color: #e91e63;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.4em;
+      color: #444;
+    }
+
+    #botones {
+      position: relative;
+      width: 100%;
+      height: 100px;
+      margin-top: 40px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    #si {
+      background-color: #4CAF50;
+      color: white;
+      z-index: 2;
+    }
+
+    #no {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+      z-index: 2;
+    }
+
+    #mensajeFinal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #fffafc;
+      padding: 50px;
+      border-radius: 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      z-index: 10;
+      display: none;
+      text-align: center;
+    }
+
+    #mensajeFinal h1 {
+      font-size: 3em;
+      font-family: 'Dancing Script', cursive;
+      color: #d6336c;
+    }
+
+    #mensajeFinal p {
+      font-size: 1.5em;
+      color: #444;
+    }
+
+    #mensajeFinal img {
+      margin-top: 20px;
+      width: 120px;
+    }
+
+    .petalo {
+      position: absolute;
+      top: -50px;
+      width: 30px;
+      height: 30px;
+      background-image: url('https://img.freepik.com/psd-premium/petalos-rosa-3d-flotando-fondo-transparente_503253-2383.jpg');
+      background-size: cover;
+      opacity: 1;
+      animation: caer 15s linear infinite;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(200vh) rotate(500deg);
+        opacity: 0;
+      }
+    }
+
+    #musica {
+      margin-top: 30px;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <h1>¿More tendría una oportunidad contigo?</h1>
+    <p>Me gustas mucho 💗 eres una chica maravillosa, eres muy importante para mí, Tienes una sonrisa muy bonita, 😊 admiro que sea una chica valiente ❤️ TKM.</p>
+
+    <div id="botones">
+      <button id="si">Sí</button>
+      <button id="no">No</button>
+    </div>
+
+    <div id="musica">
+      <p><strong>¿Reproducelo cariño?</strong></p>
+      <audio controls>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+      </audio>
+    </div>
+  </div>
+
+  <div id="mensajeFinal">
+    <h1>¡Sabía que aceptarías! 🥹🫶🏻</h1>
+    <p>"Prepárate para ser feliz conmigo" 💗.</p>
+    <img src="https://img.freepik.com/vector-gratis/ramo-floral-azul-rosa-acuarela_65186-3066.jpg" alt="Rosas">
+  </div>
+
+  <script>
+    const btnNo = document.getElementById("no");
+    const btnSi = document.getElementById("si");
+    const mensajeFinal = document.getElementById("mensajeFinal");
+    const botones = document.getElementById("botones");
+
+    function moverBoton() {
+      const contRect = botones.getBoundingClientRect();
+      const btnWidth = btnNo.offsetWidth;
+      const btnHeight = btnNo.offsetHeight;
+
+      const maxX = contRect.width - btnWidth;
+      const maxY = contRect.height - btnHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      btnNo.style.left = `${x}px`;
+      btnNo.style.top = `${y}px`;
+    }
+
+    ["mouseover", "mousemove", "mousedown", "mouseenter", "click"].forEach(event => {
+      btnNo.addEventListener(event, e => {
+        e.preventDefault();
+        e.stopPropagation();
+        moverBoton();
+      });
+    });
+
+    btnSi.addEventListener("click", () => {
+      mensajeFinal.style.display = "block";
+    });
+
+    function crearPetalos() {
+      for (let i = 0; i < 20; i++) {
+        const petalo = document.createElement("div");
+        petalo.classList.add("petalo");
+        petalo.style.left = Math.random() * window.innerWidth + "px";
+        petalo.style.animationDelay = Math.random() * 5 + "s";
+        document.body.appendChild(petalo);
+      }
+    }
+
+    crearPetalos();
+  </script>
+
+</body>
+</html>
